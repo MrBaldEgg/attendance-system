@@ -12,7 +12,8 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@prisma/prisma7": "^7.10.1",
@@ -25,12 +26,13 @@
     "typescript": "^7.0.2"
   },
   "scripts": {
-  "dev": "tsx watch src/index.ts",
-  "build": "tsc",
-  "start": "node dist/index.js",
-  "db:migrate": "prisma7 migrate dev",
-  "db:generate": "prisma7 generate",
-  "db:studio": "prisma7 studio",
-  "postinstall": "prisma7 generate"
-}
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "db:migrate": "prisma7 migrate dev",
+    "db:generate": "prisma7 generate",
+    "db:studio": "prisma7 studio",
+    "db:seed": "tsx prisma/seed.ts",
+    "postinstall": "prisma7 generate"
+  }
 }
