@@ -3,6 +3,9 @@ import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import { prisma } from './db';
 import { groupRouter } from './routes/group.routes';
+import { teacherRouter } from './routes/teacher.routes';
+import { studentRouter } from './routes/student.routes';
+import { lessonRouter } from './routes/lesson.routes';
 
 const app = express();
 app.use(cors());
@@ -14,17 +17,13 @@ app.get('/health', async (_req, res) => {
 });
 
 app.use('/api/groups', groupRouter);
+app.use('/api/teachers', teacherRouter);
+app.use('/api/students', studentRouter);
+app.use('/api/lessons', lessonRouter);
 
 
 
 
-
-
-
-
-
-
-// Error-middleware 
 app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
   console.error(err);
   res.status(500).json({ error: 'Internal server error' });

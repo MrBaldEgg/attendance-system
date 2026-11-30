@@ -6,5 +6,4 @@ export const createGroupSchema = z.object({
   semester: z.number().int().min(1).max(12),
 });
 
-// .partial() делает все поля необязательными — для PATCH
 export const updateGroupSchema = createGroupSchema.partial();
