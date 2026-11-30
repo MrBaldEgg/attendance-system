@@ -6,6 +6,7 @@ import { groupRouter } from './routes/group.routes';
 import { teacherRouter } from './routes/teacher.routes';
 import { studentRouter } from './routes/student.routes';
 import { lessonRouter } from './routes/lesson.routes';
+import { reportRouter } from './routes/report.routes';
 
 const app = express();
 app.use(cors());
@@ -20,6 +21,7 @@ app.use('/api/groups', groupRouter);
 app.use('/api/teachers', teacherRouter);
 app.use('/api/students', studentRouter);
 app.use('/api/lessons', lessonRouter);
+app.use('/api/reports', reportRouter);
 
 
 
