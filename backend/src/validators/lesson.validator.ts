@@ -8,3 +8,14 @@ export const createLessonSchema = z.object({
 });
 
 export const updateLessonSchema = createLessonSchema.partial();
+
+export const bulkAttendanceSchema = z.object({
+  records: z
+    .array(
+      z.object({
+        studentId: z.number().int().positive(),
+        status: z.enum(['present', 'absent', 'late', 'excused']),
+      }),
+    )
+    .min(1, 'records must not be empty'),
+});
