@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Group {
+  id       Int       @id @default(autoincrement())
+  name     String
+  course   Int
+  semester Int
+  students Student[]
+  lessons  Lesson[]
+}
+
+model Teacher {
+  id       Int      @id @default(autoincrement())
+  fullName String
+  lessons  Lesson[]
+}
+
+model Student {
+  id          Int          @id @default(autoincrement())
+  fullName    String
+  recordBook  String       @unique
+  groupId     Int
+  group       Group        @relation(fields: [groupId], references: [id])
+  attendances Attendance[]
+}
+
+model Lesson {
+  id          Int          @id @default(autoincrement())
+  date        DateTime
+  topic       String
+  groupId     Int
+  group       Group        @relation(fields: [groupId], references: [id])
+  teacherId   Int
+  teacher     Teacher      @relation(fields: [teacherId], references: [id])
+  attendances Attendance[]
+}
+
+enum AttendanceStatus {
+  present
+  absent
+  late
+  excused
+}
+
+model Attendance {
+  id        Int              @id @default(autoincrement())
+  status    AttendanceStatus
+  lessonId  Int
+  lesson    Lesson           @relation(fields: [lessonId], references: [id])
+  studentId Int
+  student   Student          @relation(fields: [studentId], references: [id])
+
+  @@unique([lessonId, studentId])
+}
